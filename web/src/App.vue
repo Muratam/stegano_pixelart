@@ -185,7 +185,7 @@ function onVpietRun(image: PixelImage, name: string) {
 
 <style scoped>
 /*
- * 上の帯（1 段）。タブの見た目は Muratam/akochandaaaaaa の .ako-head・.ako-tab と同じ値（Muratam/tetris-esolang の T402 と同じ揃え方）。
+ * 上の帯（1 段）。タブの見た目は Muratam/akochandaaaaaa の .ako-head・.ako-tab と同じ値（Muratam/tetris-esolang と同じ揃え方）。
  * モードの切り替えはページのタブと階層が違うので、下線のタブではなく枠の中の小さな切り替え（セグメント）にする。
  */
 .bar {
