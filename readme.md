@@ -23,7 +23,7 @@ npm test         # golden との照合と往復のテスト
 npm run build    # dist/
 ```
 
-構成・配信・golden の作り直しは `HANDOFF.md`。
+golden（照合用の記録）の作り直しは `tools/golden/make.sh`・`tools/vpiet-golden/make.sh` の先頭のコメント。
 
 ### VPiet（亜種）
 
