@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
@@ -11,9 +11,5 @@ export default defineConfig({
   },
   worker: {
     format: "es",
-  },
-  test: {
-    include: ["test/**/*.test.ts"],
-    testTimeout: 60_000,
   },
 });

@@ -1,8 +1,8 @@
-"""golden 用の合成ドット絵（PNG）を作る。標準ライブラリだけで動く。
+"""ステガノのサンプル（web/public/samples/ の landscape.png・shapes.png）を作る。標準ライブラリだけで動く。
 
-  python3 -I tools/golden/make_inputs.py <出力先のディレクトリ>
+  python3 -I tools/samples/make_stego.py <出力先のディレクトリ>
 
-乱数は使わない（同じ入力が毎回できる）。sprite_rgba.png だけ透過（RGBA）。
+乱数は使わない（同じ画像が毎回できる）。
 """
 
 import math
@@ -12,18 +12,17 @@ import zlib
 from pathlib import Path
 
 
-def write_png(path: Path, w: int, h: int, pixels: list, alpha: bool = False) -> None:
-    ch = 4 if alpha else 3
+def write_png(path: Path, w: int, h: int, pixels: list) -> None:
     raw = bytearray()
     for y in range(h):
         raw.append(0)
         for x in range(w):
-            raw.extend(pixels[y * w + x][:ch])
+            raw.extend(pixels[y * w + x])
 
     def chunk(tag: bytes, data: bytes) -> bytes:
         return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6 if alpha else 2, 0, 0, 0)
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
     path.write_bytes(png)
 
@@ -101,32 +100,12 @@ def shapes() -> tuple:
     return w, h, p
 
 
-def sprite_rgba() -> tuple:
-    """24x28: 透過の背景にキャラクター（RGBA）。"""
-    w, h = 24, 28
-    clear, body, eye, shade, edge = (0, 0, 0, 0), (110, 200, 120, 255), (250, 250, 250, 255), (70, 150, 90, 255), (20, 40, 30, 255)
-    p = []
-    for y in range(h):
-        for x in range(w):
-            c = clear
-            dx, dy = (x - 11.5) / 9.5, (y - 16) / 10
-            r = dx * dx + dy * dy
-            if r <= 1.0 and y >= 7:
-                c = body if r <= 0.75 else edge
-                if y >= 21 and r <= 0.75:
-                    c = shade
-                if y in (13, 14, 15) and x in (8, 9, 14, 15):
-                    c = eye if y != 15 else edge
-            p.append(c)
-    return w, h, p
-
-
 def main() -> None:
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for name, fn, alpha in (("landscape", landscape, False), ("shapes", shapes, False), ("sprite_rgba", sprite_rgba, True)):
+    for name, fn in (("landscape", landscape), ("shapes", shapes)):
         w, h, p = fn()
-        write_png(out / f"{name}.png", w, h, p, alpha)
+        write_png(out / f"{name}.png", w, h, p)
         print(out / f"{name}.png", w, h)
 
 

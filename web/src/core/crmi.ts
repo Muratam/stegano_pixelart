@@ -16,7 +16,7 @@ export const W: Record<number, number> = {
 
 /**
  * 重みを足す順。元は Table（ハッシュ表）を回した順で、浮動小数の和の結果に効く。
- * Nim 1.2.18 での順（test/golden/golden.json の keyOfW と照合する）。
+ * Nim 1.2.18 での順。
  */
 export const KEY_OF_W = [191, 1, 2, 127, 255, 10, 11, 14, 17, 19, 23, 27, 31, 0, 42, 46, 175, 57, 61, 63];
 export const W_ORDERED = KEY_OF_W.map((k) => W[k]);

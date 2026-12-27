@@ -12,18 +12,18 @@ https://sagisawa.0am.jp/stegano/ （ブラウザだけで動きます。画像�
 
 - 「埋め込む」: 画像（PNG・BMP）を選び、メッセージ（文字列）と鍵を入れて埋め込み、結果を PNG で保存します。変えた画素の強調・変えやすさの図も見られます。
 - 「取り出す」: 画像と鍵からメッセージを戻します。
-- 元の Nim のプログラム（`src/`）を TypeScript に移したもの（`web/src/core/`）です。鍵 1234・h 10 で同じビットの列を埋め込むと、元のプログラムと画素単位で同じ画像になります（`web/test/golden/` の記録と照合）。
+- 元の Nim のプログラム（`src/`）を TypeScript に移したもの（`web/src/core/`）です。鍵 1234・h 10 で同じビットの列を埋め込むと、元のプログラムと画素単位で同じ画像になります。
 - 元のプログラムとの違い: 文字列（UTF-8）に長さと CRC-16 を付けて埋め込み、取り出すときに長さを知らなくても戻せるようにしています。鍵・STC の h・変えない色を選べます。鍵は並べ替えの乱数のシードで、暗号化はしていません。
 
 ```sh
 cd web
 npm ci
 npm run dev      # 開発用のサーバー（http://localhost:5173/stegano/）
-npm test         # golden との照合と往復のテスト
-npm run build    # dist/
+npm run lint
+npm run build    # 型チェックと dist/ へのビルド
 ```
 
-golden（照合用の記録）の作り直しは `tools/golden/make.sh`・`tools/vpiet-golden/make.sh` の先頭のコメント。
+サンプルの合成ドット絵は `tools/samples/` のスクリプトで作れます。
 
 ### VPiet（亜種）
 

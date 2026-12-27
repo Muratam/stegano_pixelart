@@ -1,6 +1,6 @@
-"""VPiet の golden とサンプル用の小さいドット絵（PNG）を作る。標準ライブラリだけで動く。乱数は使わない。
+"""VPiet のサンプル（web/public/samples/vpiet/ の heart.png・house.png・tree.png）を作る。標準ライブラリだけで動く。乱数は使わない。
 
-  python3 -I tools/vpiet-golden/make_inputs.py <出力先のディレクトリ>
+  python3 -I tools/samples/make_vpiet.py <出力先のディレクトリ>
 """
 
 import struct
