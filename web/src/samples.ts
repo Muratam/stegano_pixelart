@@ -1,4 +1,4 @@
-// サンプルの画像（public/samples/）。mon_123.bmp は元のリポジトリの samples/ のもの、ほかは tools/golden/make_inputs.py で作ったもの
+// サンプルの画像（public/samples/）。mon_123.bmp は元のリポジトリの samples/ のもの、ほかは tools/samples/make_stego.py で作ったもの
 export interface Sample {
   file: string;
   label: string;
@@ -18,7 +18,7 @@ export const extractSamples: Sample[] = [{ file: "mon_123_stego.png", label: "�
 
 export const sampleUrl = (file: string) => `${import.meta.env.BASE_URL}samples/${file}`;
 
-// VPiet のサンプル（public/samples/vpiet/）。heart・house・tree は tools/vpiet-golden/make_inputs.py で作ったもの、
+// VPiet のサンプル（public/samples/vpiet/）。heart・house・tree は tools/samples/make_vpiet.py で作ったもの、
 // apple・dosei は github.com/Muratam/vpiet の test/src/png のもの。heart_piet.png は heart.png に「Piet」を埋め込んだ結果
 export const vpietEmbedSamples: Sample[] = [
   { file: "vpiet/heart.png", label: "ハート（16×16）" },

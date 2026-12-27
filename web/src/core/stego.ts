@@ -89,7 +89,7 @@ export function distortionScoreMap(img: PixelImage, wetColors: Rgb[] = []): Dist
           s1 += W_ORDERED[i] * Math.abs(diff[KEY_OF_W[i]]);
           s2 += W_ORDERED[i] * Math.abs(diff2[KEY_OF_W[i]]);
         }
-        // pow(x, 0.5) は sqrt で計算する（どちらも正しく丸めれば同じ値。glibc の pow とビット単位で一致することは golden で確認）
+        // pow(x, 0.5) は sqrt で計算する（どちらも正しく丸めれば同じ値。元の版の glibc の pow とビット単位で一致することを確認済み）
         const dCrmi = Math.sqrt(s1) + BETA;
         const dCrmi2 = Math.sqrt(s2) + BETA;
         let v = Math.max(dCrmi, dCrmi2) * dist(color, self);
