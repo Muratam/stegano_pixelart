@@ -5,7 +5,7 @@ import AppIcon from "./AppIcon.vue";
 import ImagePicker, { type LoadedImage } from "./ImagePicker.vue";
 import PixelCanvas from "./PixelCanvas.vue";
 import { embed, getCapacity } from "../stegoClient";
-import { embedSamples } from "../samples";
+import { embedSample } from "../samples";
 import { hexOf, type Rgb } from "../core/color";
 import { createImage, type PixelImage } from "../core/pixel";
 import type { Capacity, EmbedTextResult } from "../core/api";
@@ -132,7 +132,7 @@ const fmt = (x: number, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : "∞");
         >{{ loaded.name }} · {{ loaded.image.width }}×{{ loaded.image.height }} · {{ loaded.palette.length }} 色</span>
       </div>
       <ImagePicker
-        :samples="embedSamples"
+        :sample="embedSample"
         @loaded="onLoaded"
       />
       <template v-if="loaded && shown">
