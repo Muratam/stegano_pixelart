@@ -23,15 +23,15 @@ npm run lint
 npm run build    # 型チェックと dist/ へのビルド
 ```
 
-サンプルの合成ドット絵は `tools/samples/` のスクリプトで作れます。
+サンプルの画像（鷺沢文香さんのドット絵と、それに埋め込んだ例）は `node tools/samples/make_fumika.mjs` で作り直せます（先に `web/` で `npm ci`）。
 
 ### VPiet（亜種）
 
 上の段の「VPiet」のモード（`#/vpiet/embed`）。ドット絵の見た目をなるべく保ったまま、[Piet](https://www.dangermouse.net/esoteric/piet.html) のプログラムとして実行すると指定した文字列を出力する画像に作り変えます（隠すのではなく「実行すると出る」もの）。
 
-- 「埋め込む」: 小さいドット絵（縦横 48px まで）と文字列から Piet の画像を作ります（探索は Web Worker、進み具合と中止のボタン）。
+- 「埋め込む」: ドット絵（縦横 64px まで）と文字列から Piet の画像を作ります（探索は Web Worker、進み具合と中止のボタン）。
 - 「取り出す」: 画像を Piet として実行し、出力・スタック・今のコーデルを見られます（1 ステップずつも可）。
-- 出典: [Muratam/vpiet](https://github.com/Muratam/vpiet)（Nim）の探索を `web/src/vpiet/` に移したもの。解説は [chy72.hatenablog.com（2019-09-11）](https://chy72.hatenablog.com/entry/2019/09/11/180418)。サンプルのりんご・土星は vpiet の `test/src/png` のもの。
+- 出典: [Muratam/vpiet](https://github.com/Muratam/vpiet)（Nim）の探索を `web/src/vpiet/` に移したもの。解説は [chy72.hatenablog.com（2019-09-11）](https://chy72.hatenablog.com/entry/2019/09/11/180418)。
 
 ## 元のプログラム（Nim）
 

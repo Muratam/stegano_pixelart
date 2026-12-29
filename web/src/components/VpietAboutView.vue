@@ -29,7 +29,6 @@
       <ul>
         <li>vpiet: <a href="https://github.com/Muratam/vpiet">github.com/Muratam/vpiet</a></li>
         <li>解説: <a href="https://chy72.hatenablog.com/entry/2019/09/11/180418">chy72.hatenablog.com（2019-09-11）</a></li>
-        <li>りんご・土星のサンプルは vpiet の test/src/png のもの、ハート・家・木はこのリポジトリで作ったものです。</li>
       </ul>
     </div>
   </section>

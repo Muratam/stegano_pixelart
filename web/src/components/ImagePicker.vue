@@ -14,7 +14,7 @@ export interface LoadedImage {
   sample?: Sample;
 }
 
-defineProps<{ samples: Sample[] }>();
+defineProps<{ sample: Sample }>();
 const emit = defineEmits<{ loaded: [LoadedImage] }>();
 
 const input = ref<HTMLInputElement | null>(null);
@@ -81,6 +81,15 @@ async function loadSample(s: Sample) {
         <AppIcon name="upload" />
         画像を選ぶ
       </button>
+      <button
+        type="button"
+        class="btn"
+        data-testid="sample"
+        :disabled="busy"
+        @click="loadSample(sample)"
+      >
+        サンプルを使う
+      </button>
       <span class="quiet hint">PNG・BMP（ドロップでも可）</span>
       <input
         ref="input"
@@ -89,19 +98,6 @@ async function loadSample(s: Sample) {
         hidden
         @change="onChange"
       >
-    </div>
-    <div class="row samples">
-      <span class="field-label">サンプル</span>
-      <button
-        v-for="s in samples"
-        :key="s.file"
-        type="button"
-        class="chip-btn"
-        :disabled="busy"
-        @click="loadSample(s)"
-      >
-        {{ s.label }}
-      </button>
     </div>
     <p
       v-if="error"
@@ -133,21 +129,6 @@ async function loadSample(s: Sample) {
 }
 .hint {
   font-size: 0.8rem;
-}
-.chip-btn {
-  min-height: 34px;
-  padding: 4px 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--ink-sub);
-  font: inherit;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-.chip-btn:hover {
-  color: var(--ink);
-  border-color: var(--ink-faint);
 }
 .error {
   padding: 8px 10px;

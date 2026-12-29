@@ -5,7 +5,7 @@ import AppIcon from "./AppIcon.vue";
 import ImagePicker, { type LoadedImage } from "./ImagePicker.vue";
 import PixelCanvas from "./PixelCanvas.vue";
 import { extract } from "../stegoClient";
-import { extractSamples } from "../samples";
+import { extractSample } from "../samples";
 import type { ExtractTextResult } from "../core/api";
 import type { PixelImage } from "../core/pixel";
 import { DEFAULT_KEY } from "../core/message";
@@ -64,7 +64,7 @@ async function run() {
         >{{ loaded.name }} · {{ loaded.image.width }}×{{ loaded.image.height }}</span>
       </div>
       <ImagePicker
-        :samples="extractSamples"
+        :sample="extractSample"
         @loaded="onLoaded"
       />
       <PixelCanvas

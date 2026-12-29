@@ -4,7 +4,7 @@ import { computed, ref, shallowRef, watch } from "vue";
 import AppIcon from "./AppIcon.vue";
 import ImagePicker, { type LoadedImage } from "./ImagePicker.vue";
 import PixelCanvas from "./PixelCanvas.vue";
-import { vpietRunSamples } from "../samples";
+import { vpietRunSample } from "../samples";
 import type { PixelImage } from "../core/pixel";
 import { imageToProgram, pietToImage, PietMachine } from "../vpiet/api";
 
@@ -96,7 +96,7 @@ const highlights = computed(() => (state.value && !state.value.finished ? [{ x: 
         >{{ loaded.name.replace(/^.*\//, "") }} · {{ info.width }}×{{ info.height }} コーデル</span>
       </div>
       <ImagePicker
-        :samples="vpietRunSamples"
+        :sample="vpietRunSample"
         @loaded="onLoaded"
       />
       <template v-if="programImage">

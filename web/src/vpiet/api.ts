@@ -9,7 +9,7 @@ import { exactPietColor, pietRgb, WHITE } from "./piet";
 import { quasiStegano2D, type SearchParams, type SearchProgress } from "./search";
 
 /** 探索に使える画像の大きさの上限（縦横） */
-export const VPIET_MAX_SIDE = 48;
+export const VPIET_MAX_SIDE = 64;
 
 /** 画像を Piet の 20 色に寄せる（いちばん近い色） */
 export function toPietBase(img: PixelImage): Int8Array {

@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, ref, shallowRef } from "vue";
 import AppIcon from "./AppIcon.vue";
 import ImagePicker, { type LoadedImage } from "./ImagePicker.vue";
 import PixelCanvas from "./PixelCanvas.vue";
-import { vpietEmbedSamples } from "../samples";
+import { embedSample } from "../samples";
 import { encodeImagePng } from "../core/image";
 import type { PixelImage } from "../core/pixel";
 import { pietToImage, planOrders, toPietBase, VPIET_MAX_SIDE, type VpietEmbedResult, type VpietProgress } from "../vpiet/api";
@@ -16,12 +16,12 @@ const emit = defineEmits<{ run: [PixelImage, string] }>();
 
 const loaded = shallowRef<LoadedImage | null>(null);
 const text = ref("Hi");
-const width = ref(100);
+const width = ref(50);
 const widths = [
-  { v: 50, label: "50（速い）" },
-  { v: 100, label: "100（標準）" },
-  { v: 300, label: "300（丁寧）" },
-  { v: 720, label: "720（元の vpiet の既定。遅い）" },
+  { v: 50, label: "50（標準）" },
+  { v: 100, label: "100（遅い）" },
+  { v: 300, label: "300（かなり遅い）" },
+  { v: 720, label: "720（元の vpiet の既定。とても遅い）" },
 ];
 const busy = ref(false);
 const error = ref("");
@@ -135,11 +135,11 @@ function toRun() {
         >{{ loaded.name.replace(/^.*\//, "") }} · {{ loaded.image.width }}×{{ loaded.image.height }}</span>
       </div>
       <ImagePicker
-        :samples="vpietEmbedSamples"
+        :sample="embedSample"
         @loaded="onLoaded"
       />
       <p class="quiet note">
-        小さいドット絵向けです（縦横 {{ VPIET_MAX_SIDE }}px まで。16×16 で数秒〜数十秒）。色は Piet の 20 色に寄せます。
+        縦横 {{ VPIET_MAX_SIDE }}px まで。40×64 のサンプルで数秒〜3 分ほどかかり、文字列によって大きく変わります。色は Piet の 20 色に寄せます。
       </p>
       <p
         v-if="tooLarge"
@@ -183,7 +183,7 @@ function toRun() {
       </div>
       <div class="form">
         <label class="field">
-          <span class="field-label">文字列（実行するとこれが出る。短いほど速く、元の絵に近くなる）</span>
+          <span class="field-label">文字列（実行するとこれが出る。短いほど元の絵に近くなりやすい）</span>
           <input
             v-model="text"
             data-testid="vpiet-text"
