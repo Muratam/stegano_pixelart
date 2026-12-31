@@ -12,6 +12,7 @@ import { DEFAULT_KEY } from "../core/message";
 
 const props = defineProps<{ incoming: { image: PixelImage; key: string; h: number; name: string } | null }>();
 
+const picker = ref<InstanceType<typeof ImagePicker> | null>(null);
 const loaded = shallowRef<{ image: PixelImage; name: string } | null>(null);
 const key = ref(DEFAULT_KEY);
 const h = ref(10);
@@ -23,6 +24,7 @@ watch(
   () => props.incoming,
   (v) => {
     if (!v) return;
+    picker.value?.cancel();
     loaded.value = { image: v.image, name: v.name };
     key.value = v.key;
     h.value = v.h;
@@ -64,6 +66,7 @@ async function run() {
         >{{ loaded.name }} · {{ loaded.image.width }}×{{ loaded.image.height }}</span>
       </div>
       <ImagePicker
+        ref="picker"
         :sample="extractSample"
         @loaded="onLoaded"
       />

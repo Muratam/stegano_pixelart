@@ -15,7 +15,7 @@ const emit = defineEmits<{ verify: [PixelImage, string, number, string] }>();
 
 const loaded = shallowRef<LoadedImage | null>(null);
 const cap = ref<Capacity | null>(null);
-const text = ref("");
+const text = ref("Hey");
 const key = ref(DEFAULT_KEY);
 const h = ref(10);
 const wet = ref<Set<Rgb>>(new Set());
@@ -40,8 +40,7 @@ function onLoaded(l: LoadedImage) {
   loaded.value = l;
   result.value = null;
   error.value = "";
-  wet.value = new Set((l.sample?.wetColors ?? []).filter((c) => l.palette.includes(c)));
-  if (l.sample && !text.value) text.value = "Hey";
+  wet.value = new Set();
 }
 
 watch([loaded, h], async () => {
