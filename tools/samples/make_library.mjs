@@ -4,7 +4,7 @@
 //   node tools/samples/make_library.mjs [出力先のディレクトリ]
 //
 // library.png       元の絵（図書館にいる鷺沢文香さん。64×64、12 色）。このスクリプトでは作らない
-// library_hey.png   ステガノで「Hey」を埋め込んだもの（鍵 1234・h 10）
+// library_hello.png ステガノで「Hello, World !!」を埋め込んだもの（鍵 1234・h 10）
 // library_piet.png  VPiet で「Piet」を埋め込んだもの（探索の幅 50。数分かかる）
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -32,9 +32,10 @@ try {
 
   const key = "1234";
   const h = 10;
-  const { stego } = embedText(image, "Hey", { key, h, wetColors: [] });
-  if (extractText(stego, key, h).text !== "Hey") throw new Error("ステガノの例から取り出せません");
-  save("library_hey.png", encodeImagePng(stego));
+  const text = "Hello, World !!";
+  const { stego } = embedText(image, text, { key, h, wetColors: [] });
+  if (extractText(stego, key, h).text !== text) throw new Error("ステガノの例から取り出せません");
+  save("library_hello.png", encodeImagePng(stego));
   console.log(`埋め込める量: ${capacity(image, h).bytes} バイト`);
 
   const { embedVpiet, pietToImage } = await vite.ssrLoadModule("/src/vpiet/api.ts");
