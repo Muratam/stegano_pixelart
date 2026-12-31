@@ -139,7 +139,7 @@ function toRun() {
         @loaded="onLoaded"
       />
       <p class="quiet note">
-        縦横 {{ VPIET_MAX_SIDE }}px まで。40×64 のサンプルで数秒〜3 分ほどかかり、文字列によって大きく変わります。色は Piet の 20 色に寄せます。
+        縦横 {{ VPIET_MAX_SIDE }}px まで。64×64 のサンプルで 10 秒〜2 分ほどかかり、文字列によって大きく変わります。色は Piet の 20 色に寄せます。
       </p>
       <p
         v-if="tooLarge"

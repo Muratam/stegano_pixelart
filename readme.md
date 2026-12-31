@@ -23,7 +23,7 @@ npm run lint
 npm run build    # 型チェックと dist/ へのビルド
 ```
 
-サンプルの画像（鷺沢文香さんのドット絵と、それに埋め込んだ例）は `node tools/samples/make_fumika.mjs` で作り直せます（先に `web/` で `npm ci`）。
+サンプルの元の絵は `web/public/samples/library.png`（図書館にいる鷺沢文香さんのドット絵）です。それに埋め込んだ例は `node tools/samples/make_library.mjs` で作り直せます（先に `web/` で `npm ci`）。
 
 ### VPiet（亜種）
 

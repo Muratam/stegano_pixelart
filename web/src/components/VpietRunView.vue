@@ -10,6 +10,7 @@ import { imageToProgram, pietToImage, PietMachine } from "../vpiet/api";
 
 const props = defineProps<{ incoming: { image: PixelImage; name: string } | null }>();
 
+const picker = ref<InstanceType<typeof ImagePicker> | null>(null);
 const loaded = shallowRef<{ image: PixelImage; name: string } | null>(null);
 const codelInput = ref(0); // 0 = 自動
 const stdin = ref("");
@@ -24,6 +25,7 @@ watch(
   () => props.incoming,
   (v) => {
     if (!v) return;
+    picker.value?.cancel();
     loaded.value = { image: v.image, name: v.name };
     codelInput.value = 0;
     reset();
@@ -96,6 +98,7 @@ const highlights = computed(() => (state.value && !state.value.finished ? [{ x: 
         >{{ loaded.name.replace(/^.*\//, "") }} · {{ info.width }}×{{ info.height }} コーデル</span>
       </div>
       <ImagePicker
+        ref="picker"
         :sample="vpietRunSample"
         @loaded="onLoaded"
       />

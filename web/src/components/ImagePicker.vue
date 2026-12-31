@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// 画像を選ぶ: ファイル（PNG・BMP）・ドラッグ＆ドロップ・サンプル。読み込みは Web Worker で行う。
-import { ref } from "vue";
+// 画像を選ぶ: ファイル（PNG・BMP）・ドラッグ＆ドロップ・サンプル。読み込みは Web Worker で行う。最初はサンプルを出す。
+import { onMounted, ref } from "vue";
 import AppIcon from "./AppIcon.vue";
 import { loadImage } from "../stegoClient";
 import { sampleUrl, type Sample } from "../samples";
@@ -14,53 +14,60 @@ export interface LoadedImage {
   sample?: Sample;
 }
 
-defineProps<{ sample: Sample }>();
+const props = defineProps<{ sample: Sample }>();
 const emit = defineEmits<{ loaded: [LoadedImage] }>();
 
 const input = ref<HTMLInputElement | null>(null);
 const error = ref("");
-const busy = ref(false);
 const dragging = ref(false);
 
-async function load(bytes: Uint8Array, name: string, sample?: Sample) {
+// 読み込みは最後に始めたものだけを使う（遅れて終わったサンプルで、後から選んだ画像を上書きしない）
+let latest = 0;
+async function load(name: string, read: () => Promise<ArrayBuffer>, sample?: Sample) {
+  const id = ++latest;
   error.value = "";
-  busy.value = true;
   try {
-    const r = await loadImage(bytes);
-    emit("loaded", { ...r, name, sample });
+    const r = await loadImage(new Uint8Array(await read()));
+    if (id === latest) emit("loaded", { ...r, name, sample });
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
-  } finally {
-    busy.value = false;
+    if (id === latest) error.value = e instanceof Error ? e.message : String(e);
   }
 }
+/** 読み込み中のものを使わない（親がほかの画像に替えたとき） */
+function cancel() {
+  latest++;
+  error.value = "";
+}
+defineExpose({ cancel });
 
-async function onFile(file: File | undefined) {
-  if (!file) return;
-  await load(new Uint8Array(await file.arrayBuffer()), file.name);
+function onFile(file: File | undefined) {
+  if (file) void load(file.name, () => file.arrayBuffer());
 }
 
 function onChange(e: Event) {
   const el = e.target as HTMLInputElement;
-  void onFile(el.files?.[0]);
+  onFile(el.files?.[0]);
   el.value = "";
 }
 
 function onDrop(e: DragEvent) {
   dragging.value = false;
-  void onFile(e.dataTransfer?.files?.[0]);
+  onFile(e.dataTransfer?.files?.[0]);
 }
 
-async function loadSample(s: Sample) {
-  error.value = "";
-  try {
-    const res = await fetch(sampleUrl(s.file));
-    if (!res.ok) throw new Error(`サンプルを読めません（${res.status}）`);
-    await load(new Uint8Array(await res.arrayBuffer()), s.file, s);
-  } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
-  }
+function loadSample() {
+  const s = props.sample;
+  void load(
+    s.file,
+    async () => {
+      const res = await fetch(sampleUrl(s.file));
+      if (!res.ok) throw new Error(`サンプルを読めません（${res.status}）`);
+      return res.arrayBuffer();
+    },
+    s,
+  );
 }
+onMounted(loadSample);
 </script>
 
 <template>
@@ -75,7 +82,6 @@ async function loadSample(s: Sample) {
       <button
         type="button"
         class="btn"
-        :disabled="busy"
         @click="input?.click()"
       >
         <AppIcon name="upload" />
@@ -85,8 +91,7 @@ async function loadSample(s: Sample) {
         type="button"
         class="btn"
         data-testid="sample"
-        :disabled="busy"
-        @click="loadSample(sample)"
+        @click="loadSample"
       >
         サンプルを使う
       </button>
