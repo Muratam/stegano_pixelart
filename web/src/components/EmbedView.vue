@@ -15,7 +15,7 @@ const emit = defineEmits<{ verify: [PixelImage, string, number, string] }>();
 
 const loaded = shallowRef<LoadedImage | null>(null);
 const cap = ref<Capacity | null>(null);
-const text = ref("Hey");
+const text = ref("Hello, World !!");
 const key = ref(DEFAULT_KEY);
 const h = ref(10);
 const wet = ref<Set<Rgb>>(new Set());

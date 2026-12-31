@@ -9,7 +9,7 @@ export const sampleUrl = (file: string) => `${import.meta.env.BASE_URL}samples/$
 
 /** ステガノ・VPiet の「埋め込む」 */
 export const embedSample: Sample = { file: "library.png" };
-/** ステガノの「取り出す」（「Hey」を埋め込んだもの） */
-export const extractSample: Sample = { file: "library_hey.png", key: "1234" };
+/** ステガノの「取り出す」（「Hello, World !!」を埋め込んだもの） */
+export const extractSample: Sample = { file: "library_hello.png", key: "1234" };
 /** VPiet の「取り出す」（実行すると「Piet」と出るもの） */
 export const vpietRunSample: Sample = { file: "library_piet.png" };
